@@ -68,6 +68,23 @@ body {
   color: var(--foreground);
   overflow-x: hidden;
 
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  p {
+    font-family: var(--font-body);
+    font-weight: light;
+  }
+
   -ms-overflow-style: none;
   scrollbar-width: 0;
   &::-webkit-scrollbar {

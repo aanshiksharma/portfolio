@@ -1,7 +1,5 @@
 export { HeroSection } from "./components/hero-section";
 
-export { RoleBanner } from "./components/role-banner";
-
 export { AboutImage } from "./components/about-image";
 export { AboutSection } from "./components/about-section";
 
