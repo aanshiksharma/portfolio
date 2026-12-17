@@ -1,99 +1,34 @@
-"use client";
-
-import { useRef } from "react";
-
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import ScrollTrigger from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
-
 import Image from "next/image";
 
+const content = {
+  headline: `Websites are more than \n just appearances`,
+  subheading: `Every website deserves more than a polished \n exterior. It needs a foundation built to last. \n That's where I come in. Hi, I'm Aanshik!`,
+};
+
 export function HeroSection() {
-  const descriptionRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLImageElement>(null);
-
-  useGSAP(() => {
-    gsap.from(descriptionRef.current, {
-      y: -140,
-      opacity: 0,
-      duration: 1,
-      ease: "power1.out",
-    });
-
-    gsap.fromTo(
-      descriptionRef.current,
-      {
-        y: -40,
-        opacity: 1,
-      },
-      {
-        y: -140,
-        opacity: 0,
-        scrollTrigger: {
-          trigger: descriptionRef.current,
-          scroller: "body",
-          scrub: 2,
-          start: "top 30%",
-        },
-      },
-    );
-
-    gsap.from(logoRef.current, {
-      yPercent: 25,
-      opacity: 0.1,
-      duration: 1,
-      ease: "power1.out",
-    });
-
-    gsap.fromTo(
-      logoRef.current,
-      {
-        yPercent: 0,
-        opacity: 0.5,
-      },
-      {
-        yPercent: 25,
-        opacity: 0.1,
-        scrollTrigger: {
-          trigger: logoRef.current,
-          scroller: "body",
-          scrub: 2,
-          start: "top top",
-        },
-      },
-    );
-  }, []);
-
   return (
-    <section
-      id="hero"
-      className="relative h-dvh overflow-hidden flex items-center justify-center px-4 lg:px-12"
-    >
-      <div className="absolute top-0 right-0 -translate-y-1/2 -z-1 h-full aspect-square rounded-full blur-[15rem] bg-primary opacity-70" />
-
-      <div className="absolute left-1/6 top-1/4 -z-1 w-100 aspect-square rounded-full blur-[10rem] bg-primary opacity-20" />
-
-      <div
-        ref={descriptionRef}
-        className="text-center max-w-md w-full space-y-4 -translate-y-10"
-      >
-        <h1 className="text-3xl font-medium capitalize leading-tight text-pretty">
-          building systems, crafting experiences
-        </h1>
-        <p className="leading-relaxed text-balance">
-          Exploring ideas through code and carefully crafted interfaces.
-        </p>
+    <section id="hero" className="relative h-svh">
+      <div className="absolute inset-0 overflow-hidden">
+        <Image
+          data-scroll
+          data-scroll-speed="-0.2"
+          src="/hero-image.png"
+          alt="hero-image"
+          width={1512}
+          height={832}
+          className="w-full h-full object-cover max-md:object-[66%] pointer-events-none is-inview"
+        />
       </div>
 
-      <Image
-        ref={logoRef}
-        src="/logo-light.png"
-        alt="logo"
-        height={450}
-        width={3000}
-        className="absolute bottom-0 left-0 right-0 opacity-50 w-full h-auto"
-      />
+      <div className="relative h-svh px-6 py-34 lg:px-16 lg:py-40 flex flex-col md:justify-between gap-16">
+        <h1 className="text-[52px] sm:text-7xl lg:text-8xl leading-none md:whitespace-pre-line">
+          {content.headline}
+        </h1>
+
+        <p className="text-sm sm:text-xl leading-normal text-muted whitespace-pre-line">
+          {content.subheading}
+        </p>
+      </div>
     </section>
   );
 }

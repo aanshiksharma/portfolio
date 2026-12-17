@@ -23,7 +23,7 @@
   --dark-muted: var(--color-neutral-400);
   --dark-accent: var(--color-neutral-500);
 
-  --font-display: "Instrument Serif", sans-serif;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
   --font-body: Outfit, system-ui, sans-serif;
   --font-heading: "Instrument Serif", "Times New Roman", serif;
 }
@@ -67,6 +67,23 @@ body {
   background: var(--background);
   color: var(--foreground);
   overflow-x: hidden;
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  p {
+    font-family: var(--font-body);
+    font-weight: light;
+  }
 
   -ms-overflow-style: none;
   scrollbar-width: 0;

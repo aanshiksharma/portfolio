@@ -3,7 +3,6 @@ import {
   AboutSection,
   ProjectsSection,
   SkillsSection,
-  RoleBanner,
   ContactSection,
 } from "@/features/home";
 import {
@@ -26,7 +25,6 @@ export function HomePage({ data }: Props) {
   return (
     <>
       <HeroSection />
-      <RoleBanner />
       <AboutSection profile={data.profile} />
       <ProjectsSection projects={data.projects} />
       <SkillsSection skills={data.skills} categories={data.categories} />
