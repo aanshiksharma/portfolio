@@ -84,6 +84,9 @@ body {
     @apply leading-none;
   }
 
+  h1 {
+    @apply text-[52px] sm:text-7xl lg:text-8xl leading-none;
+  }
   h2 {
     @apply text-6xl;
   }

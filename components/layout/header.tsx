@@ -32,7 +32,7 @@ export function Header({ profile }: Props) {
 
   return (
     <header
-      className={`fixed inset-0 md:bottom-auto z-100 p-3 ${mobileNav ? "backdrop-blur-2xl" : "pointer-events-none"}`}
+      className={`fixed inset-0 md:bottom-auto z-100 p-3 ${mobileNav ? "backdrop-blur-2xl" : "max-md:pointer-events-none"}`}
     >
       <div
         className={`

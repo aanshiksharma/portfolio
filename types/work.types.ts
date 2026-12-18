@@ -1,7 +1,7 @@
 import type { Types } from "mongoose";
 import type { ImageDocument, Image } from "@/types";
 
-export type ProjectDocument = {
+export type WorkDocument = {
   _id: Types.ObjectId;
 
   title: string;
@@ -25,8 +25,8 @@ export type ProjectDocument = {
   updatedAt?: Date;
 };
 
-// Homepage project card
-export type ProjectSummary = {
+// Homepage work card
+export type WorkSummary = {
   id: string;
   title: string;
   slug: string;
@@ -34,8 +34,8 @@ export type ProjectSummary = {
   coverImage: Image;
 };
 
-// Full project information
-export type ProjectDetail = {
+// Full work information
+export type WorkDetail = {
   id: string;
   title: string;
   slug: string;

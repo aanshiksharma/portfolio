@@ -1,7 +1,7 @@
 import {
   HeroSection,
   AboutSection,
-  ProjectsSection,
+  WorksSection,
   SkillsSection,
   ContactSection,
 } from "@/features/home";
@@ -9,12 +9,12 @@ import {
   PublicProfile,
   SkillDetail,
   CategoryDetail,
-  ProjectSummary,
+  WorkSummary,
 } from "@/types";
 
 type Props = {
   data: {
-    projects: ProjectSummary[];
+    works: WorkSummary[];
     skills: SkillDetail[];
     categories: CategoryDetail[];
     profile: PublicProfile;
@@ -26,7 +26,7 @@ export function HomePage({ data }: Props) {
     <>
       <HeroSection />
       <AboutSection profile={data.profile} />
-      <ProjectsSection projects={data.projects} />
+      <WorksSection works={data.works} />
       <SkillsSection skills={data.skills} categories={data.categories} />
       <ContactSection profile={data.profile} />
     </>

@@ -10,7 +10,7 @@ const imageSchema = new mongoose.Schema(
   { _id: false },
 );
 
-const projectSchema = new mongoose.Schema(
+const workSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     slug: { type: String, required: true, unique: true },
@@ -35,6 +35,5 @@ const projectSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-const Project =
-  mongoose.models.Project || mongoose.model("Project", projectSchema);
-export default Project;
+const Work = mongoose.models.Project || mongoose.model("Work", workSchema);
+export default Work;
