@@ -9,7 +9,8 @@
 
   --surface: var(--color-neutral-50);
 
-  --primary: var(--color-teal-600);
+  --primary: var(--color-teal-900);
+  --primary-foreground: hsla(0, 0%, 100%, 0.95);
   --secondary: var(--color-neutral-200);
   --accent: var(--color-neutral-600);
 
@@ -37,6 +38,7 @@
   --color-surface: var(--surface);
 
   --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
 
@@ -71,6 +73,7 @@ body {
   h1,
   h2 {
     font-family: var(--font-display);
+    @apply leading-none;
   }
 
   h3,
@@ -78,6 +81,11 @@ body {
   h5,
   h6 {
     font-family: var(--font-heading);
+    @apply leading-none;
+  }
+
+  h2 {
+    @apply text-6xl;
   }
 
   p {
@@ -87,12 +95,13 @@ body {
 
   -ms-overflow-style: none;
   scrollbar-width: 0;
+
   &::-webkit-scrollbar {
     display: none;
   }
 
   &::selection {
     background: var(--primary);
-    color: var(--foreground);
+    color: var(--primary-foreground);
   }
 }

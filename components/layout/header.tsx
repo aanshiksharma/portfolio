@@ -32,7 +32,7 @@ export function Header({ profile }: Props) {
 
   return (
     <header
-      className={`fixed inset-0 md:bottom-auto z-100 p-3 ${mobileNav ? "backdrop-blur-2xl" : ""}`}
+      className={`fixed inset-0 md:bottom-auto z-100 p-3 ${mobileNav ? "backdrop-blur-2xl" : "pointer-events-none"}`}
     >
       <div
         className={`
@@ -57,7 +57,7 @@ export function Header({ profile }: Props) {
           <DesktopNavigation profile={profile} />
 
           <button
-            className="inline md:hidden cursor-pointer active:scale-80 transition ease-out duration-300"
+            className="inline md:hidden pointer-events-auto cursor-pointer active:scale-80 transition ease-out duration-300"
             onClick={() => {
               setMobileNav((prev) => !prev);
             }}
