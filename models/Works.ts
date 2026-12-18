@@ -35,5 +35,5 @@ const workSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-const Work = mongoose.models.Project || mongoose.model("Work", workSchema);
+const Work = mongoose.models.Project || mongoose.model("Project", workSchema);
 export default Work;
