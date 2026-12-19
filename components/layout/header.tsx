@@ -1,30 +1,28 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LuArrowUpRight, LuMenu } from "react-icons/lu";
 
 gsap.registerPlugin(ScrollTrigger);
 
 import { useSidebarNavigation } from "@/hooks/useSidebarNavigation";
-import { navigationLinks } from "@/features/navigation";
+import { DesktopNavigation, MobileNavigation } from "@/features/navigation";
 import { PublicProfile } from "@/types";
+import { Menu, X } from "lucide-react";
 
 type Props = { profile: PublicProfile };
 
 export function Header({ profile }: Props) {
-  const headerRef = useRef(null);
-  const prevScrollRef = useRef(0);
-  const [top, setTop] = useState(true);
+  const [mobileNav, setMobileNav] = useState<boolean>(false);
   const { openSidebar } = useSidebarNavigation();
 
   useGSAP(() => {
-    gsap.from(headerRef.current, {
+    gsap.from("header", {
       opacity: 0,
       yPercent: -100,
       transformOrigin: "top",
@@ -32,112 +30,43 @@ export function Header({ profile }: Props) {
     });
   }, []);
 
-  useEffect(() => {
-    const toggleHeader = (hide: boolean) => {
-      if (hide) {
-        gsap.to("header", {
-          yPercent: -100,
-          duration: 0.8,
-        });
-      } else {
-        gsap.to("header", {
-          yPercent: 0,
-          duration: 0.8,
-        });
-      }
-    };
-
-    const handleScroll = () => {
-      const SCROLL_TRIGGER_VALUE = 60;
-      const currentScroll = window.scrollY;
-      const isScrollingDown =
-        currentScroll > 2 * SCROLL_TRIGGER_VALUE &&
-        currentScroll > prevScrollRef.current;
-
-      if (currentScroll > SCROLL_TRIGGER_VALUE) setTop(false);
-      else setTop(true);
-
-      toggleHeader(isScrollingDown);
-
-      prevScrollRef.current = currentScroll;
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <header
-      ref={headerRef}
-      className="fixed inset-0 bottom-auto z-10 px-4 py-4"
+      className={`fixed inset-0 md:bottom-auto z-100 p-3 ${mobileNav ? "backdrop-blur-2xl" : ""}`}
     >
       <div
         className={`
-          px-4 ${top ? "py-0" : "py-4"} max-w-350 mx-auto
-          flex items-center justify-between
-          ${top ? "bg-transparent" : "bg-background/30 backdrop-blur-md"}
-          border rounded-3xl ${top ? "border-transparent" : "border-foreground/20"}
+          max-w-375 mx-auto
+          flex flex-col gap-5 h-full
+          ${mobileNav ? "bg-background/90 max-h-full" : "bg-background/80 max-h-16"} backdrop-blur-lg rounded-2xl overflow-hidden
           transition-all ease-out duration-300
         `}
       >
-        <div
-          className={`
-            ${top ? "p-0" : "px-4"}
-            transition-all ease-out duration-300
-          `}
-        >
+        <div className="flex items-center justify-between px-4 md:px-8 py-5">
           <Link href="/">
             <Image
-              src="/logo-light.png"
+              src="/logo-dark.png"
               alt="aanshik"
               loading="eager"
-              width={140}
-              height={5}
-              className="h-full w-auto"
+              width={120}
+              height={10}
+              className="h-auto"
             />
           </Link>
-        </div>
 
-        <div className="hidden [@media(hover:hover)]:flex items-center gap-24">
-          <nav>
-            <ul className="flex items-center gap-12">
-              {navigationLinks.map((link) => (
-                <li
-                  key={link.id}
-                  className="hover:text-foreground font-semibold uppercase transition ease-out duration-300"
-                >
-                  <Link href={link.url}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <DesktopNavigation profile={profile} />
 
-          <a
-            href={profile.resumeLink}
-            target="_blank"
-            className={`
-              flex items-center gap-2
-              px-6 py-3 group
-              border border-foreground hover:border-surface
-              bg-transparent hover:bg-surface rounded-full
-              font-semibold text-foreground uppercase 
-              transition-all ease-out duration-300
-            `}
+          <button
+            className="inline md:hidden cursor-pointer active:scale-80 transition ease-out duration-300"
+            onClick={() => {
+              setMobileNav((prev) => !prev);
+            }}
           >
-            <span>Resume</span>
-            <LuArrowUpRight
-              size={24}
-              className="group-hover:rotate-45 group-hover:translate-x-2 transition ease-out duration-300"
-            />
-          </a>
+            {mobileNav ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
 
-        <button
-          className="inline [@media(hover:hover)]:hidden"
-          onClick={openSidebar}
-        >
-          <LuMenu size={24} />
-        </button>
+        <MobileNavigation profile={profile} />
       </div>
     </header>
   );

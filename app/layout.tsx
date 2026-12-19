@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Bebas_Neue, Manrope, Poppins } from "next/font/google";
+import { Instrument_Serif, Outfit } from "next/font/google";
 import "./globals.css";
 
 import { Header } from "@/components/layout/header";
@@ -10,21 +10,16 @@ import { Cursor } from "@/components/ui/cursor";
 import { faviconConfig } from "@/config/favicon";
 import { getProfile } from "@/lib/queries/profile";
 import { PublicProfile } from "@/types";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
-const poppins = Poppins({
+const outfit = Outfit({
   subsets: ["latin"],
   display: "swap",
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
-});
-
-const bebasNeue = Bebas_Neue({
-  variable: "--font-display",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
   weight: ["400"],
@@ -104,8 +99,9 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${poppins.className} ${manrope.className} ${bebasNeue.variable} antialiased overflow-x-hidden`}
+        className={`${outfit.className} ${instrumentSerif.variable} antialiased overflow-x-hidden`}
       >
+        <SmoothScroll />
         <Cursor />
         <Header profile={profile} />
         <Sidebar profile={profile} />
