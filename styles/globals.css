@@ -25,7 +25,7 @@
   --dark-accent: var(--color-neutral-500);
 
   --font-display: "Instrument Serif", "Times New Roman", serif;
-  --font-body: Outfit, system-ui, sans-serif;
+  --font-body: "Helvetica Neue", system-ui, sans-serif;
   --font-heading: "Instrument Serif", "Times New Roman", serif;
 }
 

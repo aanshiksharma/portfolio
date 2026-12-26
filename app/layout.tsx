@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Instrument_Serif, Outfit } from "next/font/google";
-import "./globals.css";
+import localFont from "next/font/local";
+import "@/styles/globals.css";
 
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -12,17 +13,38 @@ import { getProfile } from "@/lib/queries/profile";
 import { PublicProfile } from "@/types";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-});
+// const outfit = Outfit({
+//   subsets: ["latin"],
+//   display: "swap",
+//   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+// });
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
   weight: ["400"],
+});
+
+const helveticaNeue = localFont({
+  src: [
+    {
+      path: "../public/fonts/HelveticaNeueBlack.otf",
+      weight: "900",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/HelveticaNeueRoman.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/HelveticaNeueThin.otf",
+      weight: "100",
+      style: "normal",
+    },
+  ],
+  variable: "--font-helvetica-neue",
 });
 
 export const metadata = {
@@ -99,7 +121,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${outfit.className} ${instrumentSerif.variable} antialiased overflow-x-hidden`}
+        className={`${helveticaNeue.className} ${instrumentSerif.variable} antialiased overflow-x-hidden`}
       >
         <SmoothScroll />
         <Cursor />
@@ -108,7 +130,7 @@ export default async function RootLayout({
 
         <main>{children}</main>
 
-        <Footer profile={profile} />
+        <Footer />
       </body>
     </html>
   );
