@@ -3,8 +3,8 @@ import {
   AboutSection,
   WorksSection,
   SkillsSection,
-  ContactSection,
 } from "@/features/home";
+
 import {
   PublicProfile,
   SkillDetail,
@@ -28,7 +28,6 @@ export function HomePage({ data }: Props) {
       <AboutSection profile={data.profile} />
       <WorksSection works={data.works} />
       <SkillsSection skills={data.skills} categories={data.categories} />
-      <ContactSection profile={data.profile} />
     </>
   );
 }

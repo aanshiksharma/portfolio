@@ -8,8 +8,6 @@ export { WorksSection } from "./components/works-section";
 export { SkillsData } from "./components/skills-data";
 export { SkillsSection } from "./components/skills-section";
 
-export { ContactSection } from "./components/contact-section";
-
 export { useContactAnimation } from "./hooks/useContactAnimation";
 
 export { HomePage } from "./components/home-page";

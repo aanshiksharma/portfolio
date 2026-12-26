@@ -6,7 +6,7 @@ export const navigationLinks = [
   },
   {
     id: 2,
-    url: "/contact",
+    url: "#contact",
     label: "contact",
   },
 ];
